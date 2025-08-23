@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+
+# EngNova: IELTS Preparation App
+
+**EngNova** is a full-stack web application to help users prepare for the IELTS exam, featuring interactive practice for Reading, Writing, Listening, and Speaking skills.
+
+## Features
+
+- Modern Next.js frontend (React, TypeScript, Tailwind CSS)
+- FastAPI backend (Python) with RESTful endpoints
+- Skill-based navigation and practice pages
+- IELTS vocabulary API and scoring endpoint
+- CORS enabled for frontend-backend communication
+- Ready for AI-powered content generation (Ollama, GPT-OSS, or cloud LLMs)
+
+## Project Structure
+
+- `app/` — Next.js frontend (pages for each IELTS skill)
+- `backend/` — FastAPI backend (`app.py`)
+- `public/` — Static assets
+- Project config: `package.json`, `tsconfig.json`, etc.
 
 ## Getting Started
 
-First, run the development server:
+### 1. Frontend (Next.js)
 
 ```bash
+cd EngNova
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# Visit http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Backend (FastAPI)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+cd backend
+pip install fastapi uvicorn
+uvicorn app:app --reload
+# API runs at http://localhost:8000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## API Endpoints
 
-## Learn More
+- `GET /api/vocabulary` — All IELTS vocabulary
+- `GET /api/vocabulary/{skill}` — Vocabulary by skill (reading, writing, etc.)
+- `POST /api/score` — Simple answer scoring
 
-To learn more about Next.js, take a look at the following resources:
+## Future Plans
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Integrate AI for dynamic IELTS content (Ollama, GPT-OSS, AWS SageMaker, etc.)
+- Expand practice pages for all skills
+- Add user authentication and progress tracking
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**EngNova** is designed for easy learning, extensibility, and real-world IELTS practice.
